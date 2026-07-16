@@ -1,0 +1,123 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class HighlightArray {
+
+    public static void main(String[] args) {
+
+        // Create Scanner object to read user input
+        Scanner sc = new Scanner(System.in);
+
+        // Create Random object to generate random numbers
+        Random rand = new Random();
+
+        int size = 0;
+
+        // ----------------- Get Array Size -----------------
+        while (true) {
+            System.out.print("Enter array size (for P×P array): ");
+
+            // Check whether input is an integer
+            if (sc.hasNextInt()) {
+                size = sc.nextInt();
+
+                // Size should be greater than 0
+                if (size > 0)
+                    break;
+                else
+                    System.out.println("Array size must be greater than 0.");
+            } else {
+                System.out.println("Invalid input! Enter an integer.");
+                sc.next(); // Remove invalid input
+            }
+        }
+
+        // Create P × P array
+        int[][] arr = new int[size][size];
+
+        // Store all possible even numbers (2 to 16)
+        int[] even = {2, 4, 6, 8, 10, 12, 14, 16};
+
+        // ----------------- Fill Array -----------------
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+
+                // Randomly select one even number
+                arr[i][j] = even[rand.nextInt(even.length)];
+            }
+        }
+
+        // Print original array
+        System.out.println("\nGenerated 2D Array:");
+        printArray(arr, -1);
+
+        int highlight = 0;
+
+        // ----------------- Get Highlight Number -----------------
+        while (true) {
+
+            System.out.print("\nEnter a number to highlight (even number 2-16): ");
+
+            // Check input is integer
+            if (sc.hasNextInt()) {
+
+                highlight = sc.nextInt();
+
+                // Number should be even and between 2 & 16
+                if (highlight >= 2 && highlight <= 16 && highlight % 2 == 0)
+                    break;
+                else
+                    System.out.println("Enter a valid even number between 2 and 16.");
+
+            } else {
+                System.out.println("Invalid input!");
+                sc.next(); // Remove invalid input
+            }
+        }
+
+        // ----------------- Print Highlighted Array -----------------
+        System.out.println("\nArray with " + highlight + " Highlighted:");
+
+        int count = printArray(arr, highlight);
+
+        // Display total occurrences
+        System.out.println("\nNumber " + highlight + " appeared " + count + " time(s).");
+
+        sc.close();
+    }
+
+    // ----------------- Method to Print Array -----------------
+    static int printArray(int[][] arr, int highlight) {
+
+        int count = 0;
+
+        // Print column numbers
+        System.out.print("    ");
+        for (int j = 0; j < arr.length; j++) {
+            System.out.printf("%5d", j);
+        }
+        System.out.println();
+
+        // Print rows
+        for (int i = 0; i < arr.length; i++) {
+
+            // Print row number
+            System.out.printf("%2d  ", i);
+
+            for (int j = 0; j < arr[i].length; j++) {
+
+                // Highlight selected number
+                if (arr[i][j] == highlight) {
+                    System.out.printf("[%2d]", arr[i][j]);
+                    count++; // Increase occurrence count
+                } else {
+                    System.out.printf(" %2d  ", arr[i][j]);
+                }
+            }
+            System.out.println();
+        }
+
+        // Return total occurrences
+        return count;
+    }
+}
